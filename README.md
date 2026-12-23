@@ -1,0 +1,41 @@
+# CyberFeed
+
+فهرس فرص الأمن السيبراني: كورسات وتدريبات و CTF مفتوحة لطلبة الأمن السيبراني في مصر وأونلاين، كل فرصة متأكد منها من صفحة الجهة نفسها.
+
+A static, phone-first Arabic (RTL) index of cybersecurity opportunities: courses, internships and CTFs. No framework, no build step, no server.
+
+## Files
+
+```
+index.html                 the page
+assets/styles.css          visual system
+assets/app.js              renders the page from the JSON, filters, hero field
+assets/fonts/              IBM Plex Sans Arabic + JetBrains Mono (SIL OFL)
+assets/favicon.svg
+data/opportunities.json    every opportunity — the only file that changes day to day
+```
+
+## Run locally
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+Opening `index.html` from the filesystem will not work: the page fetches `data/opportunities.json`.
+
+## How the data works
+
+- One entry per opportunity. `_fields` at the top of the JSON documents every key, and `refresh_sources` lists where the daily check goes.
+- Every entry was opened on the provider's own page; `verified` is the date of that check. No aggregators, nothing copied from a listing site.
+- No invented dates, prices or claims. If the provider does not state a deadline or a fee, the field stays empty and the card says so.
+- `status` is `open`, `soon` (announced, no date yet) or `closed`.
+- Each card carries three lines: `suits` (إيه هي), `fits` (تنفع لمين), `gain` (بتاخد إيه). Plain Egyptian Arabic, technical terms in Latin script.
+
+## Deploy
+
+Static site served from the repository root on GitHub Pages: `index.html` at the root, `.nojekyll` present so nothing is preprocessed.
+
+## Licence
+
+Text and data: Mohamed Hany. Fonts: IBM Plex Sans Arabic and JetBrains Mono, SIL Open Font License 1.1.
