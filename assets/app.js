@@ -27,7 +27,7 @@
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
   var LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
 
-  var state = { q: "", section: "all", price: "all", region: "all", level: "all", closing: false, opening: false, newOnly: false };
+  var state = { q: "", section: "all", price: "all", region: "all", level: "all", closing: false, opening: false, newOnly: false, audience: "all" };
   var data = null;
 
   var el = {
@@ -89,12 +89,40 @@
   }
 
   function itemStatus(item) {
-    if (item.status === "soon" || item.status === "closed") return item.status;
-    var d = item.deadline ? daysUntil(item.deadline) : null;
-    return d !== null && d < 0 ? "closed" : "open";
+    return item.status === "soon" ? "soon" : "open";
   }
 
-  function isClosed(item) { return itemStatus(item) === "closed"; }
+  /* a past deadline is dropped on load, before anything renders or counts */
+  function isExpired(item) {
+    if (item.status === "soon") return false;
+    var d = item.deadline ? daysUntil(item.deadline) : null;
+    return d !== null && d < 0;
+  }
+
+  var AUD_KEY = "cyberfeed.audience.v1";
+  var AUD_LABEL = { student: "للطلبة", graduate: "للخريجين", both: "", unstated: "" };
+  var WORK_LABEL = { onsite: "مكتبي", remote: "ريموت", hybrid: "هجين" };
+
+  function itemAudience(item) { return item.audience || "unstated"; }
+
+  function audienceMatch(item) {
+    if (state.audience === "all") return true;
+    var a = itemAudience(item);
+    if (a === "both") return true;
+    return a === state.audience;
+  }
+
+  /* inside a filtered view, the entries made for that audience come first */
+  function audienceRank(item) {
+    if (state.audience === "all") return 0;
+    var a = itemAudience(item);
+    if (a === state.audience) return 0;
+    return a === "both" ? 1 : 2;
+  }
+
+  function audienceItems() {
+    return data.items.filter(audienceMatch);
+  }
 
   function leftText(d) {
     if (d === 0) return "بيقفل النهاردة";
@@ -122,7 +150,7 @@
 
   function isNew(item) {
     var s = daysSince(item.added);
-    return s !== null && s >= 0 && s <= NEW_DAYS && itemStatus(item) !== "closed";
+    return s !== null && s >= 0 && s <= NEW_DAYS;
   }
 
   function isJustOpened(item) {
@@ -288,8 +316,9 @@
   }
 
   function matches(item) {
+    if (!audienceMatch(item)) return false;
     if (state.section !== "all" && item.section !== state.section) return false;
-    if (state.price !== "all" && item.price !== state.price) return false;
+    if (state.price !== "all" && (item.section === "job" || item.price !== state.price)) return false;
     if (state.region !== "all" && item.region !== state.region) return false;
     if (state.level !== "all" && item.level !== state.level && item.level !== "all") return false;
     if (state.newOnly && !(isNew(item) || isJustOpened(item))) return false;
@@ -299,7 +328,7 @@
     }
     if (state.opening && itemStatus(item) !== "soon") return false;
     if (state.q) {
-      var hay = norm([item.title, item.provider, item.track, item.suits, item.fits, item.gain, item.certificate, item.price_note, item.duration, item.rating_note].join(" "));
+      var hay = norm([item.title, item.provider, item.track, item.suits, item.fits, item.gain, item.certificate, item.price_note, item.duration, item.rating_note, item.audience_note, item.workplace_note].join(" "));
       var words = norm(state.q).split(" ").filter(Boolean);
       for (var i = 0; i < words.length; i++) {
         if (hay.indexOf(words[i]) === -1) return false;
@@ -310,9 +339,11 @@
 
   function sortItems(items) {
     return items.slice().sort(function (a, b) {
-      var rank = { open: 0, soon: 1, closed: 2 };
+      var rank = { open: 0, soon: 1 };
       var ra = rank[itemStatus(a)], rb = rank[itemStatus(b)];
       if (ra !== rb) return ra - rb;
+      var aa = audienceRank(a), ab = audienceRank(b);
+      if (aa !== ab) return aa - ab;
       var da = a.deadline ? daysUntil(a.deadline) : null;
       var db = b.deadline ? daysUntil(b.deadline) : null;
       if (da === null && db === null) return 0;
@@ -337,7 +368,9 @@
     try {
       var p = new URLSearchParams(window.location.search);
       var sec = p.get("section");
-      if (sec && ["courses", "internships", "ctf"].indexOf(sec) !== -1) state.section = sec;
+      if (sec && ["courses", "internships", "ctf", "job"].indexOf(sec) !== -1) state.section = sec;
+      var aud = p.get("aud");
+      if (aud && ["all", "student", "graduate"].indexOf(aud) !== -1) state.audience = aud;
       var pr = p.get("price");
       if (pr && ["free", "paid", "unknown"].indexOf(pr) !== -1) state.price = pr;
       var rg = p.get("region");
@@ -356,6 +389,7 @@
     try {
       var p = new URLSearchParams();
       if (state.section !== "all") p.set("section", state.section);
+      if (state.audience !== "all") p.set("aud", state.audience);
       if (state.price !== "all") p.set("price", state.price);
       if (state.region !== "all") p.set("region", state.region);
       if (state.level !== "all") p.set("level", state.level);
@@ -407,13 +441,9 @@
 
     var dlDays = item.deadline ? daysUntil(item.deadline) : null;
     var status = itemStatus(item);
-    var closed = status === "closed";
     var opening = status === "soon";
 
-    if (closed) {
-      li.className += " is-closed";
-      tags.appendChild(node("span", "tag tag--closed", "CLOSED"));
-    } else if (isJustOpened(item)) {
+    if (isJustOpened(item)) {
       tags.appendChild(node("span", "tag tag--opened", "فتحت"));
     } else if (isNew(item)) {
       tags.appendChild(node("span", "tag tag--new", "جديد"));
@@ -426,8 +456,14 @@
       tags.appendChild(node("span", "tag tag--" + (item.badge.kind || "capacity"), item.badge.text));
     }
 
-    var price = PRICE[item.price] || PRICE.unknown;
-    tags.appendChild(node("span", "tag " + price.cls, price.label));
+    if (item.section === "job") {
+      if (item.workplace) tags.appendChild(node("span", "tag tag--ar tag--work", WORK_LABEL[item.workplace] || item.workplace));
+    } else {
+      var price = PRICE[item.price] || PRICE.unknown;
+      tags.appendChild(node("span", "tag " + price.cls, price.label));
+    }
+    var audLabel = AUD_LABEL[itemAudience(item)];
+    if (audLabel) tags.appendChild(node("span", "tag tag--ar tag--aud", audLabel));
     if (item.region && REGION[item.region]) {
       tags.appendChild(node("span", "tag tag--ar tag--region", REGION[item.region]));
     }
@@ -462,9 +498,6 @@
       dlLine.appendChild(node("span", "card__deadline-dot"));
       dlLine.appendChild(node("b", null, "هتفتح قريب"));
       dlLine.appendChild(node("span", "card__deadline-left", "· " + (item.soon_note || "الموعد مش معلن")));
-    } else if (closed) {
-      dlLine.className += " is-closed";
-      dlLine.appendChild(node("b", null, "قفل " + dayStampAr(item.deadline)));
     } else if (item.deadline) {
       if (dlDays <= 7) dlLine.className += " is-soon";
       dlLine.appendChild(node("span", "card__deadline-dot"));
@@ -508,8 +541,11 @@
     }
 
     var facts = node("dl", "card__facts");
-    [["DURATION", item.duration, false], ["CERT", item.certificate, false], ["LEVEL", LEVEL[item.level] || "—", true]]
-      .forEach(function (row) {
+    var isJob = item.section === "job";
+    var rows = isJob
+      ? [["WORK", WORK_LABEL[item.workplace] || "مش معلن", false], ["REQUIRES", item.certificate, false], ["LEVEL", LEVEL[item.level] || "—", true]]
+      : [["DURATION", item.duration, false], ["CERT", item.certificate, false], ["LEVEL", LEVEL[item.level] || "—", true]];
+    rows.forEach(function (row) {
         var box = node("div");
         box.appendChild(node("dt", null, row[0]));
         box.appendChild(node("dd", row[2] ? "is-mono" : null, row[1]));
@@ -583,15 +619,22 @@
   function render() {
     el.sections.innerHTML = "";
     var shown = 0;
-    var openTotal = 0;
 
-    data.sections.forEach(function (section) {
+    var byId = {};
+    data.sections.forEach(function (s) { byId[s.id] = s; });
+    var order = data.sections.map(function (s) { return s.id; });
+    if (state.audience === "graduate" && byId.job) {
+      order = ["job"].concat(order.filter(function (id) { return id !== "job"; }));
+    }
+
+    order.forEach(function (id) {
+      var section = byId[id];
+      if (!section) return;
       var items = sortItems(data.items.filter(function (item) {
         return item.section === section.id && matches(item);
       }));
       if (!items.length) return;
-      shown += items.filter(function (i) { return !isClosed(i); }).length;
-      openTotal += items.length;
+      shown += items.length;
 
       var wrap = node("section", "section reveal");
       var head = node("div", "section__head");
@@ -615,48 +658,46 @@
 
       var openItems = items.filter(function (i) { return itemStatus(i) === "open"; });
       var soonItems = items.filter(function (i) { return itemStatus(i) === "soon"; });
-      var closedItems = items.filter(function (i) { return itemStatus(i) === "closed"; });
 
       if (openItems.length) wrap.appendChild(buildList(openItems));
       if (soonItems.length) {
         wrap.appendChild(node("div", "cards__label cards__label--ar", "هتفتح قريب"));
         wrap.appendChild(buildList(soonItems));
       }
-      if (closedItems.length) {
-        wrap.appendChild(node("div", "cards__label cards__label--ar", "مقفولة"));
-        wrap.appendChild(buildList(closedItems));
-      }
       el.sections.appendChild(wrap);
     });
 
     el.empty.hidden = shown > 0;
-    el.count.innerHTML = "SHOWING <b>" + shown + "</b> / " + data.items.length;
+    el.count.innerHTML = "SHOWING <b>" + shown + "</b> / " + audienceItems().length;
     el.announce.textContent = shown + " فرصة متاحة ظاهرة";
     observeReveals();
     writeUrl();
   }
 
   function stats() {
-    var free = data.items.filter(function (i) { return i.price === "free" && itemStatus(i) !== "closed"; }).length;
-    var soon = data.items.filter(function (i) {
+    var pool = audienceItems();
+    var free = pool.filter(function (i) { return i.price === "free"; }).length;
+    var soon = pool.filter(function (i) {
       var d = daysUntil(i.deadline);
       return d !== null && d >= 0 && d <= 14;
     }).length;
-    var openCount = data.items.filter(function (i) { return itemStatus(i) === "open"; }).length;
+    var openCount = pool.filter(function (i) { return itemStatus(i) === "open"; }).length;
     el.statTotal.textContent = openCount;
     el.statFree.textContent = free;
     el.statSoon.textContent = soon;
     el.updated.textContent = "LAST UPDATE " + data.site.updated_at.split("-").reverse().join(".");
     var heroUpd = document.getElementById("hero-updated");
     if (heroUpd) heroUpd.textContent = data.site.updated_label || data.site.updated_at;
-    el.footCount.textContent = openCount + " OPEN / " + data.items.length + " TOTAL";
+    el.footCount.textContent = openCount + " OPEN / " + pool.length + " TOTAL";
     el.footDate.textContent = "VERIFIED " + data.site.updated_at;
 
-    var bySection = { courses: 0, internships: 0, ctf: 0 };
-    data.items.forEach(function (i) { if (bySection[i.section] != null) bySection[i.section]++; });
-    [["cl-courses", bySection.courses], ["cl-internships", bySection.internships], ["cl-ctf", bySection.ctf]].forEach(function (pair) {
+    var bySection = {};
+    data.sections.forEach(function (s) { bySection[s.id] = 0; });
+    pool.forEach(function (i) { if (bySection[i.section] != null) bySection[i.section]++; });
+    [["cl-courses", bySection.courses], ["cl-internships", bySection.internships], ["cl-job", bySection.job], ["cl-ctf", bySection.ctf]].forEach(function (pair) {
       var n = document.getElementById(pair[0]);
-      if (n) n.textContent = (pair[1] < 10 ? "0" : "") + pair[1];
+      var v = pair[1] || 0;
+      if (n) n.textContent = (v < 10 ? "0" : "") + v;
     });
   }
 
@@ -675,9 +716,25 @@
     var openingChip = document.getElementById("opening-soon");
     if (openingChip) openingChip.setAttribute("aria-pressed", String(!!state.opening));
     if (el.newChip) el.newChip.setAttribute("aria-pressed", String(!!state.newOnly));
+    Array.prototype.forEach.call(document.querySelectorAll(".chip[data-audience]"), function (c) {
+      c.setAttribute("aria-pressed", String(c.getAttribute("data-audience") === state.audience));
+    });
   }
 
   function bind() {
+    Array.prototype.forEach.call(document.querySelectorAll(".chip[data-audience]"), function (chip) {
+      chip.addEventListener("click", function () {
+        state.audience = chip.getAttribute("data-audience");
+        try { window.localStorage.setItem(AUD_KEY, state.audience); } catch (e) {}
+        syncControls();
+        stats();
+        render();
+        renderBadges();
+        var label = state.audience === "graduate" ? "فرص الخريجين" : state.audience === "student" ? "فرص الطلبة" : "كل الفرص";
+        el.announce.textContent = label + ": " + audienceItems().length + " فرصة";
+      });
+    });
+
     el.q.addEventListener("input", function () {
       state.q = el.q.value;
       render();
@@ -742,7 +799,7 @@
     var id = window.location.hash.replace("#", "");
     if (!id) return;
     if (!data.items.some(function (i) { return i.id === id; })) return;
-    state = { q: "", section: "all", price: "all", region: "all", level: "all" };
+    state = { q: "", section: "all", price: "all", region: "all", level: "all", closing: false, opening: false, newOnly: false, audience: state.audience };
     syncControls();
     render();
     var target = document.getElementById(id);
@@ -755,7 +812,12 @@
       return r.json();
     })
     .then(function (json) {
+      json.items = (json.items || []).filter(function (i) { return !isExpired(i); });
       data = json;
+      try {
+        var savedAud = window.localStorage.getItem(AUD_KEY);
+        if (savedAud && ["all", "student", "graduate"].indexOf(savedAud) !== -1) state.audience = savedAud;
+      } catch (e) {}
       stats();
       readUrl();
       syncControls();
@@ -793,6 +855,7 @@
   var COLORS = [
     varColor("--c-courses", "#7c5cff"),
     varColor("--c-internships", "#e05cc8"),
+    varColor("--c-job", "#ffcf6b"),
     varColor("--c-ctf", "#7fd8ff")
   ];
   var CENTER_COLOR = "#f4f5f6";
@@ -808,7 +871,7 @@
   function build() {
     nodes.length = 0;
     edges.length = 0;
-    var dirs = [[0.96, -0.3, 0.26], [-0.92, 0.16, 0.3], [0.0, 0.99, 0.12]];
+    var dirs = [[0.96, -0.3, 0.26], [-0.92, 0.16, 0.3], [0.62, 0.72, -0.3], [0.0, -0.99, 0.2]];
     var hubs = [];
     var C = 1.2;   // cluster centre distance from origin
     var R = 0.86;   // cluster blob radius
