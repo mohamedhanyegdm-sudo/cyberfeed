@@ -25,6 +25,7 @@
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
+  var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   var LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
 
   var state = { q: "", section: "all", price: "all", region: "all", level: "all", closing: false, opening: false, newOnly: false, audience: "all" };
@@ -49,7 +50,11 @@
     bellCount: document.getElementById("bell-count"),
     newPanel: document.getElementById("newpanel"),
     newChip: document.getElementById("new-only"),
-    newCount: document.getElementById("new-count")
+    newCount: document.getElementById("new-count"),
+    filterToggle: document.getElementById("filter-toggle"),
+    filterPanel: document.getElementById("filter-panel"),
+    filterCount: document.getElementById("filter-count"),
+    clearFilters: document.getElementById("clear-filters")
   };
 
   /* ---------- helpers ---------- */
@@ -435,6 +440,7 @@
 
     var main = node("div", "card__main");
     var aside = node("div", "card__aside");
+    var detailNodes = [];
 
     var top = node("div", "card__top");
     var tags = node("div", "card__tags");
@@ -489,7 +495,7 @@
       var trackLine = node("p", "card__track");
       trackLine.appendChild(node("span", null, "المسار"));
       trackLine.appendChild(node("b", null, item.track));
-      main.appendChild(trackLine);
+      detailNodes.push(trackLine);
     }
 
     var dlLine = node("p", "card__deadline");
@@ -519,7 +525,7 @@
     }
 
     var copy = node("div", "card__copy");
-    [["إيه هي", item.suits], ["تنفع لمين", item.fits], ["بتاخد إيه", item.gain]].forEach(function (row) {
+    [["إيه هي", item.suits], ["تنفع لمين", item.fits]].forEach(function (row) {
       if (!row[1]) return;
       var line = node("p", "card__line");
       line.appendChild(node("span", "card__line-label", row[0]));
@@ -551,8 +557,9 @@
         box.appendChild(node("dd", row[2] ? "is-mono" : null, row[1]));
         facts.appendChild(box);
       });
+    detailNodes.push(facts);
+
     var foot = node("div", "card__foot");
-    foot.appendChild(facts);
 
     var side = node("div", "card__side");
     var actions = node("div", "card__actions");
@@ -582,12 +589,65 @@
     actions.appendChild(open);
     actions.appendChild(share);
     side.appendChild(actions);
-    side.appendChild(node("div", "card__verified", "VERIFIED " + dayStamp(item.verified)));
 
+    /* details toggle + collapsed panel: everything a card does not need up front */
+    var panelId = "details-" + item.id;
+    var toggle = node("button", "card__toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", panelId);
+    toggle.setAttribute("aria-label", "التفاصيل — " + item.title);
+    toggle.innerHTML = "<span>التفاصيل</span>" + CHEV;
+
+    var panel = node("div", "card__details");
+    panel.id = panelId;
+    panel.setAttribute("aria-hidden", "true");
+    var panelInner = node("div", "card__details-inner");
+
+    if (item.gain) {
+      var gainLine = node("p", "card__line");
+      gainLine.appendChild(node("span", "card__line-label", "بتاخد إيه"));
+      gainLine.appendChild(node("span", "card__line-text", item.gain));
+      panelInner.appendChild(gainLine);
+    }
+    detailNodes.forEach(function (n) { panelInner.appendChild(n); });
+    panelInner.appendChild(node("div", "card__verified", "VERIFIED " + dayStamp(item.verified)));
+    panel.appendChild(panelInner);
+
+    function setExpanded(open) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
+      if (reduceMotion) {
+        panel.classList.toggle("is-open", open);
+        panel.style.maxHeight = open ? "none" : "0px";
+        return;
+      }
+      if (open) {
+        panel.classList.add("is-open");
+        panel.style.maxHeight = panelInner.offsetHeight + "px";
+        panel.addEventListener("transitionend", function onOpenEnd(e) {
+          if (e.propertyName !== "max-height") return;
+          panel.removeEventListener("transitionend", onOpenEnd);
+          if (toggle.getAttribute("aria-expanded") === "true") panel.style.maxHeight = "none";
+        });
+      } else {
+        panel.style.maxHeight = panelInner.offsetHeight + "px";
+        void panel.offsetHeight;
+        panel.classList.remove("is-open");
+        panel.style.maxHeight = "0px";
+      }
+    }
+
+    toggle.addEventListener("click", function () {
+      setExpanded(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    foot.appendChild(toggle);
     foot.appendChild(side);
     li.appendChild(main);
     if (aside.childNodes.length) li.appendChild(aside);
     li.appendChild(foot);
+    li.appendChild(panel);
     return li;
   }
 
@@ -670,6 +730,7 @@
     el.empty.hidden = shown > 0;
     el.count.innerHTML = "SHOWING <b>" + shown + "</b> / " + audienceItems().length;
     el.announce.textContent = shown + " فرصة متاحة ظاهرة";
+    syncFilterBadge();
     observeReveals();
     writeUrl();
   }
@@ -718,6 +779,73 @@
     if (el.newChip) el.newChip.setAttribute("aria-pressed", String(!!state.newOnly));
     Array.prototype.forEach.call(document.querySelectorAll(".chip[data-audience]"), function (c) {
       c.setAttribute("aria-pressed", String(c.getAttribute("data-audience") === state.audience));
+    });
+  }
+
+  /* filters hidden behind one control: badge + slide panel */
+  function activeFilterCount() {
+    var n = 0;
+    if (state.section !== "all") n++;
+    if (state.price !== "all") n++;
+    if (state.region !== "all") n++;
+    if (state.level !== "all") n++;
+    if (state.closing) n++;
+    if (state.opening) n++;
+    if (state.newOnly) n++;
+    return n;
+  }
+
+  function syncFilterBadge() {
+    if (!el.filterToggle) return;
+    var n = activeFilterCount();
+    el.filterToggle.classList.toggle("is-active", n > 0);
+    el.filterToggle.setAttribute("aria-label", n > 0 ? "فلترة — " + n + " فلتر شغال" : "فلترة");
+    if (el.filterCount) {
+      el.filterCount.textContent = n;
+      el.filterCount.hidden = n === 0;
+    }
+    if (el.clearFilters) el.clearFilters.hidden = n === 0;
+  }
+
+  function bindFiltersPanel() {
+    if (!el.filterToggle || !el.filterPanel) return;
+    var panel = el.filterPanel;
+    var inner = panel.querySelector(".filters__panel-inner");
+
+    function setOpen(open) {
+      el.filterToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
+      if (open) panel.removeAttribute("inert"); else panel.setAttribute("inert", "");
+      if (reduceMotion) {
+        panel.classList.toggle("is-open", open);
+        panel.style.maxHeight = open ? "none" : "0px";
+        return;
+      }
+      if (open) {
+        panel.classList.add("is-open");
+        panel.style.maxHeight = inner.offsetHeight + "px";
+        panel.addEventListener("transitionend", function onOpenEnd(e) {
+          if (e.propertyName !== "max-height") return;
+          panel.removeEventListener("transitionend", onOpenEnd);
+          if (el.filterToggle.getAttribute("aria-expanded") === "true") panel.style.maxHeight = "none";
+        });
+      } else {
+        panel.style.maxHeight = inner.offsetHeight + "px";
+        void panel.offsetHeight;
+        panel.classList.remove("is-open");
+        panel.style.maxHeight = "0px";
+      }
+    }
+
+    el.filterToggle.addEventListener("click", function () {
+      setOpen(el.filterToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && el.filterToggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        el.filterToggle.focus();
+      }
     });
   }
 
@@ -806,6 +934,36 @@
     if (target) window.setTimeout(function () { scrollToEl(target, "center"); }, 60);
   }
 
+  function resetAllFilters() {
+    state.q = ""; state.section = "all"; state.price = "all"; state.region = "all"; state.level = "all";
+    state.closing = false; state.opening = false; state.newOnly = false; state.audience = "all";
+    try { window.localStorage.setItem(AUD_KEY, "all"); } catch (e) {}
+    var q = document.getElementById("q"); if (q) q.value = "";
+    ["price", "region", "level"].forEach(function (id) {
+      var sel = document.getElementById(id); if (sel) sel.value = "all";
+    });
+    syncControls();
+    stats();
+    render();
+    renderBadges();
+    return q;
+  }
+
+  var resetBtn = document.getElementById("reset-filters");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      var q = resetAllFilters();
+      if (q) q.focus();
+    });
+  }
+
+  var clearBtn = document.getElementById("clear-filters");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      resetAllFilters();
+    });
+  }
+
   fetch("data/opportunities.json", { cache: "no-store" })
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -825,6 +983,7 @@
       renderBadges();
       bind();
       bindNew();
+      bindFiltersPanel();
       focusHash();
       window.addEventListener("hashchange", focusHash);
     })
@@ -1204,22 +1363,6 @@
       } else {
         done();
       }
-    });
-  }
-
-  var resetBtn = document.getElementById("reset-filters");
-  if (resetBtn) {
-    resetBtn.addEventListener("click", function () {
-      state.q = ""; state.section = "all"; state.price = "all"; state.region = "all"; state.level = "all"; state.closing = false; state.opening = false;
-      var q = document.getElementById("q"); if (q) q.value = "";
-      ["price", "region", "level"].forEach(function (id) {
-        var s = document.getElementById(id); if (s) s.value = "all";
-      });
-      Array.prototype.forEach.call(document.querySelectorAll(".chip[data-section]"), function (c) {
-        c.setAttribute("aria-pressed", String(c.getAttribute("data-section") === "all"));
-      });
-      render();
-      if (q) q.focus();
     });
   }
 
