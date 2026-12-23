@@ -38,6 +38,10 @@ Opening `index.html` from the filesystem will not work: the page fetches `data/o
 
 The bell in the header counts entries added in the last 7 days plus entries that just opened, minus the ones this visitor has already seen. Opening the panel clears the count for that visitor and lists what changed. The seen list lives in `localStorage` under `cyberfeed.seen.v1`; nothing leaves the page and there are no notifications, no service worker and no third-party push.
 
+## How the data actually gets updated
+
+A scheduled refresh agent checks the sources listed in `refresh_sources` once a day, opens each provider's own page, and edits `data/opportunities.json` through the GitHub web UI: it adds new entries with today's `added`, sets `opened_on` when something that was `soon` opens, moves closed entries to `status: closed`, and bumps `site.updated_at` / `updated_label`. Nothing else in the repo changes during a refresh. GitHub Pages redeploys from `main` on its own within a minute or two.
+
 ## Deploy
 
 Static site served from the repository root on GitHub Pages: `index.html` at the root, `.nojekyll` present so nothing is preprocessed.
