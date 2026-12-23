@@ -34,7 +34,12 @@
     </a>
     <span class="nav__sep" aria-hidden="true"></span>
     <span class="nav__date" id="updated">LAST UPDATE —</span>
+    <button class="bell" type="button" id="bell" aria-label="الجديد" aria-expanded="false" aria-controls="newpanel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 5.2-2.2 6.4-2.2 6.4h16.4S18 13.2 18 8"/><path d="M10.2 19.2a2.2 2.2 0 0 0 3.6 0"/></svg>
+      <span class="bell__count" id="bell-count" hidden>0</span>
+    </button>
     <a class="btn btn--accent btn--sm btn--ar" href="#board">شوف الفرص</a>
+    <div class="newpanel" id="newpanel" hidden></div>
   </div>
 </header>
 
@@ -80,6 +85,7 @@
 
       <div class="seg" role="group" aria-label="القسم">
         <button class="chip" type="button" data-section="all" aria-pressed="true">ALL</button>
+        <button class="chip chip--ar" type="button" id="new-only" aria-pressed="false">جديد<b class="chip__n" id="new-count" hidden>0</b></button>
         <button class="chip" type="button" data-section="courses" aria-pressed="false">COURSES</button>
         <button class="chip" type="button" data-section="internships" aria-pressed="false">INTERNSHIPS</button>
         <button class="chip" type="button" data-section="ctf" aria-pressed="false">CTF</button>
