@@ -627,7 +627,7 @@
       order = ["job"].concat(order.filter(function (id) { return id !== "job"; }));
     }
 
-    order.forEach(function (id) {
+    order.forEach(function (id, oi) {
       var section = byId[id];
       if (!section) return;
       var items = sortItems(data.items.filter(function (item) {
@@ -638,7 +638,7 @@
 
       var wrap = node("section", "section reveal");
       var head = node("div", "section__head");
-      head.appendChild(node("span", "section__index", section.index));
+      head.appendChild(node("span", "section__index", pad(oi + 1)));
       head.appendChild(node("h2", "section__title", section.title));
       head.appendChild(node("span", "section__hint", section.hint));
       head.appendChild(node("span", "section__count", pad(items.length) + " ITEMS"));
