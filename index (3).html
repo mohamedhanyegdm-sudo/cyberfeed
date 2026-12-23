@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberFeed — The cybersecurity opportunity index</title>
+<meta name="description" content="CyberFeed: Courses وتدريبات، Internships وبرامج عملية، وCTF مفتوحة لطلبة الأمن السيبراني في مصر وأونلاين وعالمياً. كل فرصة متأكد منها من صفحة الجهة نفسها، وبتتحدّث كل يوم.">
+<meta name="theme-color" content="#000000">
+<script>document.documentElement.className += " js";</script>
+<meta property="og:title" content="CyberFeed — The cybersecurity opportunity index">
+<meta property="og:description" content="فرص Cyber مفتوحة دلوقتي: Courses وInternships وCTF، مجانية ومدفوعة، في مصر وأونلاين وعالمي. متأكد منها من صفحة الجهة، وبتتحدّث كل يوم.">
+<meta property="og:site_name" content="CyberFeed">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/plex-arabic-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jbmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="bg__glow"></div>
+  <div class="bg__grid"></div>
+  <div class="bg__scan"></div>
+  <canvas class="bg__code" id="bg-code"></canvas>
+</div>
+
+
+<header class="nav">
+  <div class="nav__pill">
+    <a class="brand" href="./">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6.5" r="1.5"/><circle cx="18.6" cy="7.4" r="1.5"/><circle cx="6.4" cy="18" r="1.5"/><circle cx="17.8" cy="17.2" r="1.5"/><path d="M10.1 10.6 6.2 7.8M14 10.6l3.2-2.2M10.4 13.4 7.6 16.6M13.9 13.5l2.6 2.6"/></svg></span>
+      <span class="brand__name">CyberFeed</span>
+    </a>
+    <span class="nav__sep" aria-hidden="true"></span>
+    <span class="nav__date" id="updated">LAST UPDATE —</span>
+    <button class="bell" type="button" id="bell" aria-label="الجديد" aria-expanded="false" aria-controls="newpanel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 5.2-2.2 6.4-2.2 6.4h16.4S18 13.2 18 8"/><path d="M10.2 19.2a2.2 2.2 0 0 0 3.6 0"/></svg>
+      <span class="bell__count" id="bell-count" hidden>0</span>
+    </button>
+    <a class="btn btn--accent btn--sm btn--ar" href="#board">شوف الفرص</a>
+    <div class="newpanel" id="newpanel" hidden></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__fx" aria-hidden="true">
+      <div class="hero__globe"><canvas id="sphere"></canvas></div>
+      <div class="hero__scrim"></div>
+    </div>
+
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">DAILY UPDATE <span>/</span> <em>مراجعة من صفحة كل جهة</em></p>
+        <h1>The <span class="hl">cybersecurity</span> opportunity index.<span class="cursor" aria-hidden="true"></span></h1>
+        <p class="hero__sub">كل يوم بنجمع فرص الأمن السيبراني الجديدة من مصادرها الأصلية، ونقيّم كل واحدة: تنفع لمين وإيه اللي هتكسبه منها.</p>
+        <div class="hero__actions">
+          <button class="btn btn--line btn--ar" type="button" id="jump-search"><span>ابحث في الفرص</span></button>
+          <button class="btn btn--ghost" type="button" id="share-site"><span>COPY LINK</span></button>
+          <button class="iconbtn" type="button" id="jump-board" aria-label="انزل لقائمة الفرص"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button>
+        </div>
+        <div class="hero__stats">
+          <div><b id="stat-total">—</b><span>فرصة</span></div>
+          <div><b id="stat-free">—</b><span>مجانية بالكامل</span></div>
+          <div><b id="stat-soon">—</b><span>موعدها قريب</span></div>
+        </div>
+        <p class="hero__updated"><span class="hero__updated-dot"></span>آخر تحديث <b id="hero-updated">—</b></p>
+      </div>
+
+      <div class="stage__labels" role="group" aria-label="أقسام الفرص">
+        <button class="clabel" type="button" data-cluster="0"><b>COURSES</b><i id="cl-courses">—</i></button>
+        <button class="clabel" type="button" data-cluster="1"><b>INTERNSHIPS</b><i id="cl-internships">—</i></button>
+        <button class="clabel" type="button" data-cluster="2"><b>CTFS</b><i id="cl-ctf">—</i></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="filters" id="board">
+    <div class="wrap filters__row">
+      <div class="search">
+        <label class="visually-hidden" for="q">بحث</label>
+        <input id="q" type="search" placeholder="بحث: اسم، جهة، كلمة" autocomplete="off">
+      </div>
+
+      <div class="seg" role="group" aria-label="القسم">
+        <button class="chip" type="button" data-section="all" aria-pressed="true">ALL</button>
+        <button class="chip chip--ar" type="button" id="new-only" aria-pressed="false">جديد<b class="chip__n" id="new-count" hidden>0</b></button>
+        <button class="chip" type="button" data-section="courses" aria-pressed="false">COURSES</button>
+        <button class="chip" type="button" data-section="internships" aria-pressed="false">INTERNSHIPS</button>
+        <button class="chip" type="button" data-section="ctf" aria-pressed="false">CTF</button>
+        <button class="chip chip--ar" type="button" id="closing-soon" aria-pressed="false">بيقفل قريب</button>
+        <button class="chip chip--ar" type="button" id="opening-soon" aria-pressed="false">هتفتح قريب</button>
+      </div>
+
+      <label class="visually-hidden" for="price">السعر</label>
+      <select id="price">
+        <option value="all">ALL PRICES</option>
+        <option value="free">FREE</option>
+        <option value="paid">PAID</option>
+        <option value="unknown">FEES TBA</option>
+      </select>
+
+      <label class="visually-hidden" for="region">المنطقة</label>
+      <select id="region" class="select--ar">
+        <option value="all">كل المناطق</option>
+        <option value="egypt">مصر</option>
+        <option value="online">أونلاين</option>
+        <option value="global">عالمي</option>
+      </select>
+
+      <label class="visually-hidden" for="level">المستوى</label>
+      <select id="level">
+        <option value="all">ALL LEVELS</option>
+        <option value="beginner">BEGINNER</option>
+        <option value="intermediate">INTERMEDIATE</option>
+        <option value="advanced">ADVANCED</option>
+      </select>
+
+      <span class="count" id="count">—</span>
+    </div>
+  </div>
+
+  <div class="wrap board">
+    <p class="visually-hidden" id="announce" role="status" aria-live="polite"></p>
+    <div id="sections"></div>
+    <div id="empty" class="empty" hidden>
+      <b>مفيش فرصة مطابقة للفلاتر دي</b>
+      <span>جرّب كلمة أوسع، أو ابدأ من غير فلاتر.</span>
+      <button class="btn btn--ghost btn--sm" type="button" id="reset-filters">شيل الفلاتر</button>
+    </div>
+  </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap sitefoot__grid">
+    <div>
+      <p><b>إزاي بتتحدّث:</b> كل فرصة بتتراجع من صفحة الجهة صاحبة الفرصة قبل ما تفضل على الصفحة، واللي بيقفل بيتشال. مفيش تجميع من مواقع تانية، ومفيش فرصة من غير ما تتفتح.</p>
+      <p>لو عندك فرصة جديدة تنفع للجروب، ابعت اللينك.</p>
+    </div>
+    <div class="sitefoot__meta">
+      <div id="foot-count">—</div>
+      <div id="foot-date">—</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
