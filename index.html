@@ -71,13 +71,20 @@
       <div class="stage__labels" role="group" aria-label="أقسام الفرص">
         <button class="clabel" type="button" data-cluster="0"><b>COURSES</b><i id="cl-courses">—</i></button>
         <button class="clabel" type="button" data-cluster="1"><b>INTERNSHIPS</b><i id="cl-internships">—</i></button>
-        <button class="clabel" type="button" data-cluster="2"><b>CTFS</b><i id="cl-ctf">—</i></button>
+        <button class="clabel" type="button" data-cluster="2"><b>JOBS</b><i id="cl-job">—</i></button>
+        <button class="clabel" type="button" data-cluster="3"><b>CTFS</b><i id="cl-ctf">—</i></button>
       </div>
     </div>
   </section>
 
   <div class="filters" id="board">
     <div class="wrap filters__row">
+      <div class="seg seg--aud" role="group" aria-label="الفرص لمين">
+        <button class="chip chip--ar" type="button" data-audience="all" aria-pressed="true">الكل</button>
+        <button class="chip chip--ar" type="button" data-audience="student" aria-pressed="false">للطلبة</button>
+        <button class="chip chip--ar" type="button" data-audience="graduate" aria-pressed="false">للخريجين</button>
+      </div>
+
       <div class="search">
         <label class="visually-hidden" for="q">بحث</label>
         <input id="q" type="search" placeholder="بحث: اسم، جهة، كلمة" autocomplete="off">
@@ -88,6 +95,7 @@
         <button class="chip chip--ar" type="button" id="new-only" aria-pressed="false">جديد<b class="chip__n" id="new-count" hidden>0</b></button>
         <button class="chip" type="button" data-section="courses" aria-pressed="false">COURSES</button>
         <button class="chip" type="button" data-section="internships" aria-pressed="false">INTERNSHIPS</button>
+        <button class="chip" type="button" data-section="job" aria-pressed="false">JOBS</button>
         <button class="chip" type="button" data-section="ctf" aria-pressed="false">CTF</button>
         <button class="chip chip--ar" type="button" id="closing-soon" aria-pressed="false">بيقفل قريب</button>
         <button class="chip chip--ar" type="button" id="opening-soon" aria-pressed="false">هتفتح قريب</button>
