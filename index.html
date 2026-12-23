@@ -79,55 +79,70 @@
 
   <div class="filters" id="board">
     <div class="wrap filters__row">
+      <div class="search">
+        <label class="visually-hidden" for="q">بحث</label>
+        <input id="q" type="search" placeholder="بحث: اسم، جهة، كلمة" autocomplete="off">
+      </div>
+
       <div class="seg seg--aud" role="group" aria-label="الفرص لمين">
         <button class="chip chip--ar" type="button" data-audience="all" aria-pressed="true">الكل</button>
         <button class="chip chip--ar" type="button" data-audience="student" aria-pressed="false">للطلبة</button>
         <button class="chip chip--ar" type="button" data-audience="graduate" aria-pressed="false">للخريجين</button>
       </div>
 
-      <div class="search">
-        <label class="visually-hidden" for="q">بحث</label>
-        <input id="q" type="search" placeholder="بحث: اسم، جهة، كلمة" autocomplete="off">
-      </div>
-
-      <div class="seg" role="group" aria-label="القسم">
-        <button class="chip" type="button" data-section="all" aria-pressed="true">ALL</button>
-        <button class="chip chip--ar" type="button" id="new-only" aria-pressed="false">جديد<b class="chip__n" id="new-count" hidden>0</b></button>
-        <button class="chip" type="button" data-section="courses" aria-pressed="false">COURSES</button>
-        <button class="chip" type="button" data-section="internships" aria-pressed="false">INTERNSHIPS</button>
-        <button class="chip" type="button" data-section="job" aria-pressed="false">JOBS</button>
-        <button class="chip" type="button" data-section="ctf" aria-pressed="false">CTF</button>
-        <button class="chip chip--ar" type="button" id="closing-soon" aria-pressed="false">بيقفل قريب</button>
-        <button class="chip chip--ar" type="button" id="opening-soon" aria-pressed="false">هتفتح قريب</button>
-      </div>
-
-      <label class="visually-hidden" for="price">السعر</label>
-      <select id="price">
-        <option value="all">ALL PRICES</option>
-        <option value="free">FREE</option>
-        <option value="paid">PAID</option>
-        <option value="unknown">FEES TBA</option>
-      </select>
-
-      <label class="visually-hidden" for="region">المنطقة</label>
-      <select id="region" class="select--ar">
-        <option value="all">كل المناطق</option>
-        <option value="egypt">مصر</option>
-        <option value="online">أونلاين</option>
-        <option value="global">عالمي</option>
-      </select>
-
-      <label class="visually-hidden" for="level">المستوى</label>
-      <select id="level">
-        <option value="all">ALL LEVELS</option>
-        <option value="beginner">BEGINNER</option>
-        <option value="intermediate">INTERMEDIATE</option>
-        <option value="advanced">ADVANCED</option>
-      </select>
+      <button class="filters__toggle" type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M7 12h10M10.5 17.5h3"/></svg>
+        <span>فلترة</span>
+        <b class="filters__n" id="filter-count" hidden>0</b>
+      </button>
 
       <span class="count" id="count">—</span>
     </div>
+
+    <div class="wrap filters__panel" id="filter-panel" aria-hidden="true" inert>
+      <div class="filters__panel-inner">
+        <div class="seg" role="group" aria-label="القسم">
+          <button class="chip" type="button" data-section="all" aria-pressed="true">ALL</button>
+          <button class="chip chip--ar" type="button" id="new-only" aria-pressed="false">جديد<b class="chip__n" id="new-count" hidden>0</b></button>
+          <button class="chip" type="button" data-section="courses" aria-pressed="false">COURSES</button>
+          <button class="chip" type="button" data-section="internships" aria-pressed="false">INTERNSHIPS</button>
+          <button class="chip" type="button" data-section="job" aria-pressed="false">JOBS</button>
+          <button class="chip" type="button" data-section="ctf" aria-pressed="false">CTF</button>
+          <button class="chip chip--ar" type="button" id="closing-soon" aria-pressed="false">بيقفل قريب</button>
+          <button class="chip chip--ar" type="button" id="opening-soon" aria-pressed="false">هتفتح قريب</button>
+        </div>
+
+        <div class="filters__selects">
+          <label class="visually-hidden" for="price">السعر</label>
+          <select id="price">
+            <option value="all">ALL PRICES</option>
+            <option value="free">FREE</option>
+            <option value="paid">PAID</option>
+            <option value="unknown">FEES TBA</option>
+          </select>
+
+          <label class="visually-hidden" for="region">المنطقة</label>
+          <select id="region" class="select--ar">
+            <option value="all">كل المناطق</option>
+            <option value="egypt">مصر</option>
+            <option value="online">أونلاين</option>
+            <option value="global">عالمي</option>
+          </select>
+
+          <label class="visually-hidden" for="level">المستوى</label>
+          <select id="level">
+            <option value="all">ALL LEVELS</option>
+            <option value="beginner">BEGINNER</option>
+            <option value="intermediate">INTERMEDIATE</option>
+            <option value="advanced">ADVANCED</option>
+          </select>
+
+          <button class="btn btn--ghost btn--sm btn--ar filters__clear" type="button" id="clear-filters" hidden>شيل الفلاتر</button>
+        </div>
+      </div>
+    </div>
   </div>
+
 
   <div class="wrap board">
     <p class="visually-hidden" id="announce" role="status" aria-live="polite"></p>
