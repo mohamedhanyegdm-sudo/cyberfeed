@@ -430,6 +430,62 @@ ul { list-style: none; padding: 0; }
 
 .search { flex: 1 1 230px; min-width: 160px; }
 
+/* every filter lives behind one control, so the first view is search + list */
+.filters__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 10px 15px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.filters__toggle:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.24); }
+.filters__toggle[aria-expanded="true"] { background: var(--surface-2); color: var(--ink); }
+.filters__toggle.is-active { border-color: var(--accent); color: var(--ink); }
+.filters__toggle svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.filters__n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 500;
+}
+.filters__n[hidden] { display: none; }
+
+.filters__panel {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 220ms ease-out, opacity 180ms ease-out;
+}
+.filters__panel.is-open { opacity: 1; }
+.filters__panel-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+}
+.filters__selects { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.filters__clear { flex: 0 0 auto; }
+.filters__clear[hidden] { display: none; }
+
 .search input {
   width: 100%;
   padding: 11px 16px;
@@ -685,6 +741,9 @@ select {
   .bell { width: 32px; height: 32px; }
   .filters { position: static; }
   .filters__row { gap: 7px; padding-block: 8px; }
+  .filters__toggle { padding: 9px 12px; font-size: 12px; }
+  /* the audience switch keeps its own row space but leaves room for the filter control */
+  .seg.seg--aud { flex: 1 1 auto; min-width: 0; }
   .search { flex: 1 1 100%; }
   .search input { padding: 10px 14px; font-size: 12.5px; }
   /* one row, natural widths, scrolls sideways — the bar never grows with its content */
@@ -819,6 +878,8 @@ select.select--ar {
 @media (max-width: 720px) {
   .hero h1 { font-size: clamp(26px, 8.4vw, 34px); line-height: 1.14; letter-spacing: -0.025em; }
   .card__copy { margin-top: 10px; }
+  .card__foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .card__side { flex: 1 1 auto; }
   .card__line { font-size: 12.5px; line-height: 1.8; }
   .card__line-label { min-width: 54px; font-size: 10px; }
   .card__rating { gap: 7px; margin-top: 10px; }
@@ -953,9 +1014,9 @@ select.select--ar {
 @media (min-width: 721px) {
   .card {
     grid-template-columns: minmax(0, 1fr) minmax(0, 286px);
-    grid-template-areas: "main aside" "foot foot";
+    grid-template-areas: "main aside" "foot foot" "details details";
     gap: 0 26px;
-    padding: 14px 18px 10px;
+    padding: 13px 16px 9px;
   }
   .card { position: relative; }
   .card__main { grid-area: main; }
@@ -969,10 +1030,11 @@ select.select--ar {
   .card__aside .card__rating { margin: 0; gap: 8px; }
   .card__aside .card__rate-note { flex: 1 1 100%; font-size: 12px; line-height: 1.75; }
   .card__foot { grid-area: foot; }
-  .card__top { margin-bottom: 7px; }
+  .card__top { margin-bottom: 5px; }
   .card__title { font-size: 16.5px; }
   .card__provider { margin-top: 1px; }
-  .card__copy, .card__deadline { margin-top: 5px; }
+  .card__copy, .card__deadline { margin-top: 4px; }
+  .card__line { line-height: 1.7; }
   .card__track { margin-top: 5px; }
   .card__rating { margin-top: 6px; }
   .card__foot {
@@ -980,8 +1042,8 @@ select.select--ar {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 18px;
-    margin-top: 9px;
-    padding-top: 8px;
+    margin-top: 7px;
+    padding-top: 7px;
     border-top: 1px solid var(--line);
   }
   .card__facts { margin: 0; padding: 0; border: 0; }
@@ -995,8 +1057,47 @@ select.select--ar {
     border: 0;
   }
   .card__actions { flex-direction: row; gap: 8px; }
-  .card__actions .btn { width: auto; padding: 8px 16px; font-size: 9px; }
+  .card__actions .btn { width: auto; padding: 7px 15px; font-size: 9px; }
   .card__verified { margin: 0; margin-inline-start: auto; text-align: end; }
+}
+
+/* ---------- card details toggle ---------- */
+.card__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  padding: 6px 9px 6px 7px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  line-height: 1;
+  cursor: pointer;
+}
+.card__toggle:hover { color: var(--ink-2); border-color: var(--line); }
+.card__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; color: var(--ink); }
+.card__toggle svg { width: 11px; height: 11px; flex: 0 0 auto; transition: transform 220ms ease-out; }
+.card__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.card__details {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 220ms ease-out, opacity 180ms ease-out;
+}
+.card__details.is-open { opacity: 1; }
+.card__details-inner { padding-top: 12px; border-top: 1px solid var(--line); }
+.card__details .card__line { font-size: 12.5px; line-height: 1.8; }
+.card__details .card__track { margin-top: 9px; }
+.card__details .card__facts { margin-top: 11px; padding-top: 10px; }
+.card__details .card__verified { margin: 11px 0 0; text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card__details, .card__toggle svg, .filters__panel { transition: none !important; }
 }
 
 /* ---------- layered background ---------- */
@@ -1054,6 +1155,6 @@ header, main, footer { position: relative; z-index: 1; }
 }
 
 @media (max-width: 360px) {
-  .filters__row select { flex: 1 1 calc(50% - 4px); font-size: 8px; padding: 9px 6px 9px 18px; }
-  .filters__row select.select--ar { font-size: 11px; }
+  .filters__row select, .filters__selects select { flex: 1 1 calc(50% - 4px); font-size: 8px; padding: 9px 6px 9px 18px; }
+  .filters__row select.select--ar, .filters__selects select.select--ar { font-size: 11px; }
 }
