@@ -24,7 +24,9 @@
       "apply_url": "لينك التقديم المباشر، مختلف عن url لو صفحة التفاصيل مش هي صفحة التقديم",
       "status": "open | closed | soon — soon يعني الجهة أعلنت إن الدورة جاية والموعد لسه مش معلن",
       "soon_note": "سطر بيقول إيه المتاح عن الدورة الجاية، ولو مفيش تاريخ بنكتب إن الموعد مش معلن",
-      "track": "اسم المسار جوه برنامج أوسع (مثال: Cyber Security جوه Graduate Programme). فاضي لو الفرصة أمنية متخصصة من الأصل"
+      "track": "اسم المسار جوه برنامج أوسع (مثال: Cyber Security جوه Graduate Programme). فاضي لو الفرصة أمنية متخصصة من الأصل",
+      "added": "تاريخ أول مرة الفرصة دخلت الملف (ISO). منه بيتحسب بادج «جديد» آخر 7 أيام",
+      "opened_on": "لو الفرصة كانت soon وفتحت، ده تاريخ ما فتحت. بتفضل تظهر «كانت هتفتح قريب · فتحت» لمدة 7 أيام"
     },
     "refresh_sources": {
       "security": [
@@ -119,6 +121,8 @@
       "apply_url": "https://www.netacad.com/career-paths/cybersecurity",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -146,6 +150,8 @@
       "apply_url": "https://portswigger.net/web-security",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -173,6 +179,8 @@
       "apply_url": "https://maharatech.gov.eg/mod/page/view.php?id=14058&lang=en",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -200,6 +208,8 @@
       "apply_url": "https://www.fortinet.com/training/cybersecurity-professionals",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -227,6 +237,8 @@
       "apply_url": "https://www.splunk.com/en_us/training/free-courses/overview.html",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -254,6 +266,8 @@
       "apply_url": "https://codered.eccouncil.org/",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": {
         "text": "مجاني مؤقتاً",
         "kind": "deadline"
@@ -284,6 +298,8 @@
       "apply_url": "https://picoctf.org/",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -311,6 +327,8 @@
       "apply_url": "https://overthewire.org/wargames/bandit/",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -338,6 +356,8 @@
       "apply_url": "https://www.hacker101.com/",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -365,6 +385,8 @@
       "apply_url": "https://odinsecurity.ai/interns/",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": {
         "text": "5 SEATS",
         "kind": "capacity"
@@ -395,6 +417,8 @@
       "apply_url": "https://eternull.net/internship/",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -422,6 +446,8 @@
       "apply_url": "https://cdic.io/internships/",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -449,6 +475,8 @@
       "apply_url": "https://tryhackme.com/adventofcyber26",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": {
         "text": "بيقفل بكرة",
         "kind": "deadline"
@@ -479,6 +507,8 @@
       "apply_url": "https://www.sans.org/mlp/holiday-hack-challenge/",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": {
         "text": "التسليم لحد 5 يناير",
         "kind": "deadline"
@@ -509,6 +539,8 @@
       "apply_url": "https://voidteamjo.com/",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": {
         "text": "التصفيات 29–31 ديسمبر",
         "kind": "deadline"
@@ -539,6 +571,8 @@
       "apply_url": "https://ctf.jordansec.org/",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": {
         "text": "التسجيل لحد 15 يناير",
         "kind": "deadline"
@@ -569,6 +603,8 @@
       "apply_url": "https://cybertalents.com/",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -596,6 +632,8 @@
       "apply_url": "https://tryhackme.com/pricing",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -623,6 +661,8 @@
       "apply_url": "https://www.coursera.org/professional-certificates/google-cybersecurity",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -650,6 +690,8 @@
       "apply_url": "https://www.hackerone.com/hackers",
       "status": "open",
       "track": "",
+      "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     },
     {
@@ -676,7 +718,9 @@
       "source": "company",
       "apply_url": "https://aws.amazon.com/training/digital/",
       "status": "open",
-      "track": ""
+      "track": "",
+      "added": "2026-12-23",
+      "opened_on": null
     },
     {
       "id": "ibm-skillsbuild",
@@ -702,7 +746,9 @@
       "source": "company",
       "apply_url": "https://skillsbuild.org/",
       "status": "open",
-      "track": ""
+      "track": "",
+      "added": "2026-12-23",
+      "opened_on": null
     },
     {
       "id": "iti-intake-47",
@@ -728,7 +774,9 @@
       "source": "program",
       "apply_url": "https://iti.gov.eg/programs/139758dc-e1ee-4d2c-ba87-08dbe615d378/intakes/de3fa682-88c3-45e1-aa0c-e42bf47d5071",
       "status": "closed",
-      "track": ""
+      "track": "",
+      "added": "2026-12-23",
+      "opened_on": null
     },
     {
       "id": "depi-round-6",
@@ -755,7 +803,9 @@
       "apply_url": "https://depi.gov.eg/",
       "status": "soon",
       "soon_note": "الدورة الجديدة لسه ماتفتحتش، والموعد مش معلن على الموقع",
-      "track": "Infrastructure & Cyber Security"
+      "track": "Infrastructure & Cyber Security",
+      "added": "2026-12-23",
+      "opened_on": null
     },
     {
       "id": "nti-hireready",
@@ -783,8 +833,8 @@
       "status": "open",
       "track": "Cybersecurity",
       "added": "2026-12-23",
+      "opened_on": null,
       "badge": null
     }
-
   ]
 }
