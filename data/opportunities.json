@@ -756,6 +756,35 @@
       "status": "soon",
       "soon_note": "الدورة الجديدة لسه ماتفتحتش، والموعد مش معلن على الموقع",
       "track": "Infrastructure & Cyber Security"
+    },
+    {
+      "id": "nti-hireready",
+      "section": "internships",
+      "title": "Digital Egypt Youth (DEY) – HireReady",
+      "provider": "NTI (المعهد القومي للاتصالات)",
+      "price": "free",
+      "price_note": "منحة كاملة، وبدل شهري 3 شهور",
+      "region": "egypt",
+      "deadline": "2026-12-25",
+      "deadline_note": "آخر ميعاد للتقديم 25 ديسمبر، والبرنامج يبدأ 9 يناير 2027",
+      "duration": "4 شهور حضور يومي، منهم شهر تدريب في شركة",
+      "certificate": "شهادة مشتركة من NTI والشركة الشريكة",
+      "certificate_flag": true,
+      "level": "beginner",
+      "suits": "منحة 4 شهور من NTI في 6 مسارات، منها Cybersecurity، بحضور يومي في المعهد",
+      "fits": "لو متخرج خلال آخر 5 سنين وجاهز تحضر يوميًا في القاهرة (مسار SOC Engineering مقفول)",
+      "gain": "شهادة من NTI والشركة الشريكة، بدل شهري، وشهر تدريب عملي في شركة",
+      "rating": 5,
+      "rating_note": "منحة حكومية كاملة ببدل شهري وتدريب في شركة، ونسبة توظيف الدفعات السابقة فوق 89%",
+      "url": "https://nti.sci.eg/dey/HireReady.html",
+      "verified": "2026-12-23",
+      "source": "program",
+      "apply_url": "https://nti.sci.eg/dey/HireReady.html",
+      "status": "open",
+      "track": "Cybersecurity",
+      "added": "2026-12-23",
+      "badge": null
     }
+
   ]
 }
