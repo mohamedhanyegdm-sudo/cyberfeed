@@ -27,7 +27,7 @@
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
   var LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
 
-  var state = { q: "", section: "all", price: "all", region: "all", level: "all", closing: false, opening: false };
+  var state = { q: "", section: "all", price: "all", region: "all", level: "all", closing: false, opening: false, newOnly: false };
   var data = null;
 
   var el = {
@@ -45,7 +45,11 @@
     statSoon: document.getElementById("stat-soon"),
     footCount: document.getElementById("foot-count"),
     footDate: document.getElementById("foot-date"),
-    panelList: document.getElementById("panel-list")
+    bell: document.getElementById("bell"),
+    bellCount: document.getElementById("bell-count"),
+    newPanel: document.getElementById("newpanel"),
+    newChip: document.getElementById("new-only"),
+    newCount: document.getElementById("new-count")
   };
 
   /* ---------- helpers ---------- */
@@ -105,11 +109,190 @@
     target.scrollIntoView({ block: block || "start", behavior: reduceMotion ? "auto" : "smooth" });
   }
 
+  /* ---------- what's new: added dates, seen state, bell ---------- */
+
+  var NEW_DAYS = 7;
+  var SEEN_KEY = "cyberfeed.seen.v1";
+
+  /* days since an ISO date; negative means it is in the future */
+  function daysSince(iso) {
+    var d = daysUntil(iso);
+    return d === null ? null : -d;
+  }
+
+  function isNew(item) {
+    var s = daysSince(item.added);
+    return s !== null && s >= 0 && s <= NEW_DAYS && itemStatus(item) !== "closed";
+  }
+
+  function isJustOpened(item) {
+    var s = daysSince(item.opened_on);
+    return s !== null && s >= 0 && s <= NEW_DAYS && itemStatus(item) === "open";
+  }
+
+  function freshItems() {
+    var out = [];
+    var seen = {};
+    data.items.forEach(function (i) {
+      if (!(isNew(i) || isJustOpened(i))) return;
+      if (seen[i.id]) return;
+      seen[i.id] = 1;
+      out.push(i);
+    });
+    return out.sort(function (a, b) {
+      return String(b.added || b.opened_on || "").localeCompare(String(a.added || a.opened_on || ""));
+    });
+  }
+
+  function readSeen() {
+    try {
+      var raw = window.localStorage.getItem(SEEN_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function writeSeen(ids) {
+    try { window.localStorage.setItem(SEEN_KEY, JSON.stringify(ids.slice(-500))); } catch (e) {}
+  }
+
+  function unseenFresh() {
+    var seen = readSeen();
+    return freshItems().filter(function (i) { return seen.indexOf(i.id) === -1; });
+  }
+
+  function badge(n, nodeRef) {
+    if (!nodeRef) return;
+    nodeRef.textContent = n > 99 ? "99+" : String(n);
+    nodeRef.hidden = n === 0;
+  }
+
+  function renderBadges() {
+    var n = unseenFresh().length;
+    badge(n, el.bellCount);
+    badge(n, el.newCount);
+    if (el.bell) el.bell.classList.toggle("has-new", n > 0);
+    if (el.newChip) el.newChip.classList.toggle("has-new", n > 0);
+  }
+
+  function renderNewPanel() {
+    var box = el.newPanel;
+    if (!box) return;
+    box.innerHTML = "";
+
+    var head = node("div", "np__head");
+    head.appendChild(node("b", null, "الجديد"));
+    head.appendChild(node("span", "np__when", (data.site && data.site.updated_label) || ""));
+    box.appendChild(head);
+
+    var fresh = freshItems();
+    if (!fresh.length) {
+      box.appendChild(node("p", "np__empty", "مفيش جديد من آخر مرة."));
+      return;
+    }
+
+    var groups = [
+      ["فرص جديدة", fresh.filter(isNew)],
+      ["كانت هتفتح قريب · فتحت", fresh.filter(isJustOpened)]
+    ];
+
+    groups.forEach(function (g) {
+      var list = g[1];
+      if (!list.length) return;
+      var sec = node("div", "np__group");
+      sec.appendChild(node("div", "np__label", g[0]));
+      var ul = node("ul", "np__list");
+      list.slice(0, 5).forEach(function (item) {
+        var li = node("li");
+        var a = node("a", "np__item");
+        a.href = "#" + item.id;
+        a.appendChild(node("span", "np__name", item.title));
+        a.appendChild(node("span", "np__prov", item.provider));
+        a.addEventListener("click", function () { closePanel(); });
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+      if (list.length > 5) sec.appendChild(node("div", "np__more", "و" + (list.length - 5) + " كمان"));
+      box.appendChild(sec);
+    });
+
+    var all = node("button", "np__all", "شوف كل الجديد");
+    all.type = "button";
+    all.addEventListener("click", function () {
+      state.newOnly = true;
+      state.closing = false;
+      state.opening = false;
+      syncControls();
+      render();
+      closePanel();
+      var board = document.getElementById("board");
+      if (board) board.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+    box.appendChild(all);
+  }
+
+  function markFreshSeen() {
+    var seen = readSeen();
+    freshItems().forEach(function (i) { if (seen.indexOf(i.id) === -1) seen.push(i.id); });
+    writeSeen(seen);
+    renderBadges();
+  }
+
+  var panelOpen = false;
+
+  function openPanel() {
+    if (!el.newPanel) return;
+    renderNewPanel();
+    el.newPanel.hidden = false;
+    panelOpen = true;
+    if (el.bell) el.bell.setAttribute("aria-expanded", "true");
+    markFreshSeen();
+    document.addEventListener("click", onDocClick, true);
+    document.addEventListener("keydown", onPanelKey, true);
+  }
+
+  function closePanel() {
+    if (!el.newPanel || !panelOpen) return;
+    el.newPanel.hidden = true;
+    panelOpen = false;
+    if (el.bell) el.bell.setAttribute("aria-expanded", "false");
+    document.removeEventListener("click", onDocClick, true);
+    document.removeEventListener("keydown", onPanelKey, true);
+  }
+
+  function onDocClick(e) {
+    if (el.newPanel.contains(e.target) || (el.bell && el.bell.contains(e.target))) return;
+    closePanel();
+  }
+
+  function onPanelKey(e) {
+    if (e.key === "Escape") { closePanel(); if (el.bell) el.bell.focus(); }
+  }
+
+  function bindNew() {
+    if (el.bell) {
+      el.bell.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (panelOpen) closePanel(); else openPanel();
+      });
+    }
+    if (el.newChip) {
+      el.newChip.addEventListener("click", function () {
+        state.newOnly = !state.newOnly;
+        if (state.newOnly) { state.closing = false; state.opening = false; }
+        syncControls();
+        render();
+      });
+    }
+  }
+
   function matches(item) {
     if (state.section !== "all" && item.section !== state.section) return false;
     if (state.price !== "all" && item.price !== state.price) return false;
     if (state.region !== "all" && item.region !== state.region) return false;
     if (state.level !== "all" && item.level !== state.level && item.level !== "all") return false;
+    if (state.newOnly && !(isNew(item) || isJustOpened(item))) return false;
     if (state.closing) {
       var ds = item.deadline ? daysUntil(item.deadline) : null;
       if (itemStatus(item) !== "open" || ds === null || ds > SOON_DAYS) return false;
@@ -165,6 +348,7 @@
       if (q) state.q = q;
       if (p.get("closing") === "1") state.closing = true;
       if (p.get("opening") === "1") state.opening = true;
+      if (p.get("new") === "1") state.newOnly = true;
     } catch (e) { /* keep defaults */ }
   }
 
@@ -178,6 +362,7 @@
       if (state.q) p.set("q", state.q);
       if (state.closing) p.set("closing", "1");
       if (state.opening) p.set("opening", "1");
+      if (state.newOnly) p.set("new", "1");
       var qs = p.toString();
       window.history.replaceState(null, "", (qs ? "?" + qs : window.location.pathname) + (window.location.hash || ""));
     } catch (e) { /* ignore */ }
@@ -228,6 +413,10 @@
     if (closed) {
       li.className += " is-closed";
       tags.appendChild(node("span", "tag tag--closed", "CLOSED"));
+    } else if (isJustOpened(item)) {
+      tags.appendChild(node("span", "tag tag--opened", "فتحت"));
+    } else if (isNew(item)) {
+      tags.appendChild(node("span", "tag tag--new", "جديد"));
     } else if (opening) {
       li.className += " is-soon-open";
       tags.appendChild(node("span", "tag tag--opening", "هتفتح قريب"));
@@ -287,6 +476,14 @@
       dlLine.appendChild(node("span", "card__deadline-hint", "· الجهة مش كاتبة تاريخ قفل"));
     }
     main.appendChild(dlLine);
+
+    if (isJustOpened(item)) {
+      var openedLine = node("p", "card__opened");
+      openedLine.appendChild(node("span", "card__opened-dot"));
+      openedLine.appendChild(node("b", null, "كانت هتفتح قريب · فتحت"));
+      openedLine.appendChild(node("span", "card__opened-left", "· " + dayStampAr(item.opened_on)));
+      main.appendChild(openedLine);
+    }
 
     var copy = node("div", "card__copy");
     [["إيه هي", item.suits], ["تنفع لمين", item.fits], ["بتاخد إيه", item.gain]].forEach(function (row) {
@@ -439,30 +636,6 @@
     writeUrl();
   }
 
-  function renderPanel() {
-    if (!el.panelList) return;
-    var soon = data.items
-      .filter(function (i) { var d = daysUntil(i.deadline); return d !== null && d >= 0; })
-      .sort(function (a, b) { return daysUntil(a.deadline) - daysUntil(b.deadline); })
-      .slice(0, 3);
-
-    el.panelList.innerHTML = "";
-    soon.forEach(function (item) {
-      var d = daysUntil(item.deadline);
-      var li = node("li");
-      var a = node("a");
-      a.href = "#" + item.id;
-      var name = node("span", "panel__name", item.title);
-      name.appendChild(node("i", null, item.provider));
-      var when = node("span", "panel__when",
-        d === 0 ? "TODAY" : d === 1 ? "TOMORROW" : d === 2 ? "2 DAYS" : d + " DAYS");
-      a.appendChild(name);
-      a.appendChild(when);
-      li.appendChild(a);
-      el.panelList.appendChild(li);
-    });
-  }
-
   function stats() {
     var free = data.items.filter(function (i) { return i.price === "free" && itemStatus(i) !== "closed"; }).length;
     var soon = data.items.filter(function (i) {
@@ -501,6 +674,7 @@
     if (closingChip) closingChip.setAttribute("aria-pressed", String(!!state.closing));
     var openingChip = document.getElementById("opening-soon");
     if (openingChip) openingChip.setAttribute("aria-pressed", String(!!state.opening));
+    if (el.newChip) el.newChip.setAttribute("aria-pressed", String(!!state.newOnly));
   }
 
   function bind() {
@@ -583,11 +757,12 @@
     .then(function (json) {
       data = json;
       stats();
-      renderPanel();
       readUrl();
       syncControls();
       render();
+      renderBadges();
       bind();
+      bindNew();
       focusHash();
       window.addEventListener("hashchange", focusHash);
     })
