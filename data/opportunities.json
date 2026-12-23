@@ -3,7 +3,7 @@
     "_readme": "كل الفرص في الملف ده بس، والصفحة بتقرأ منه ومبتلمسش الـ HTML. حدّثه كل يوم وبس.",
     "fields": {
       "id": "معرّف ثابت، بيستخدم في اللينك المباشر #id",
-      "section": "courses | internships | ctf",
+      "section": "courses | internships | ctf | job",
       "title": "اسم الفرصة زي ما مكتوب على صفحة الجهة",
       "provider": "الجهة اللي بتقدمها",
       "price": "free | paid | unknown (unknown = الصفحة مش بتقول السعر)",
@@ -26,7 +26,11 @@
       "soon_note": "سطر بيقول إيه المتاح عن الدورة الجاية، ولو مفيش تاريخ بنكتب إن الموعد مش معلن",
       "track": "اسم المسار جوه برنامج أوسع (مثال: Cyber Security جوه Graduate Programme). فاضي لو الفرصة أمنية متخصصة من الأصل",
       "added": "تاريخ أول مرة الفرصة دخلت الملف (ISO). منه بيتحسب بادج «جديد» آخر 7 أيام",
-      "opened_on": "لو الفرصة كانت soon وفتحت، ده تاريخ ما فتحت. بتفضل تظهر «كانت هتفتح قريب · فتحت» لمدة 7 أيام"
+      "opened_on": "لو الفرصة كانت soon وفتحت، ده تاريخ ما فتحت. بتفضل تظهر «كانت هتفتح قريب · فتحت» لمدة 7 أيام",
+      "audience": "student | graduate | both | unstated — من اللي الصفحة بتقوله عن الشروط، مش تخمين. both يعني مفيش شرط أو مفتوح للاتنين",
+      "audience_note": "سطر الشروط زي ما الجهة كاتبها، أو «مفيش شرط مكتوب» لو الصفحة ساكتة",
+      "workplace": "onsite | remote | hybrid — للوظايف بس",
+      "workplace_note": "مكان الشغل زي ما الإعلان كاتبه"
     },
     "refresh_sources": {
       "security": [
@@ -89,8 +93,14 @@
       "hint": "تدريب وبرامج عملية"
     },
     {
-      "id": "ctf",
+      "id": "job",
       "index": "03",
+      "title": "JOBS",
+      "hint": "وظائف وبرامج تخرج للخريجين"
+    },
+    {
+      "id": "ctf",
+      "index": "04",
       "title": "CTF & COMPETITIONS",
       "hint": "بمواعيد مسجلة على صفحة المنظم"
     }
@@ -123,7 +133,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "التسجيل مفتوح لأي حد على NetAcad، مفيش شرط مكتوب",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "portswigger-web-security-academy",
@@ -152,7 +166,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "حساب مجاني مفتوح لأي حد، مفيش شرط",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "iti-cybersecurity-academy-beginners",
@@ -181,7 +199,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "كورسات Mahara-Tech مفتوحة لأي حد",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "fortinet-free-training",
@@ -210,7 +232,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "تدريب ذاتي مفتوح، مفيش شرط مكتوب",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "splunk-free-courses",
@@ -239,7 +265,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "كورسات مجانية مفتوحة، مفيش شرط مكتوب",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "eccouncil-codered",
@@ -271,7 +301,11 @@
       "badge": {
         "text": "مجاني مؤقتاً",
         "kind": "deadline"
-      }
+      },
+      "audience": "both",
+      "audience_note": "الدخول المجاني مفتوح لأي حد لحد 31 ديسمبر",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "cylab-security-academy",
@@ -300,7 +334,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "محتوى مفتوح لأي حد، مفيش شرط",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "overthewire-bandit",
@@ -329,7 +367,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "مفيش حساب ولا شرط",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "hacker101",
@@ -358,7 +400,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "محتوى مفتوح، مفيش شرط",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "odin-security-internship",
@@ -390,7 +436,11 @@
       "badge": {
         "text": "5 SEATS",
         "kind": "capacity"
-      }
+      },
+      "audience": "both",
+      "audience_note": "طالب أو متخرج في تخصص قريب، و18 سنة أو أكتر",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "eternull-security-internship",
@@ -419,7 +469,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "مفيش شرط مكتوب، التقديم من EterNull Labs",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "cdic-cyber-intelligence-internship",
@@ -448,7 +502,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "student",
+      "audience_note": "لازم تكون طالب في IT أو أمن سيبراني أو جنائي",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "tryhackme-advent-of-cyber-2026",
@@ -480,7 +538,11 @@
       "badge": {
         "text": "بيقفل بكرة",
         "kind": "deadline"
-      }
+      },
+      "audience": "both",
+      "audience_note": "مفتوح لأي حد",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "sans-holiday-hack-2026",
@@ -512,7 +574,11 @@
       "badge": {
         "text": "التسليم لحد 5 يناير",
         "kind": "deadline"
-      }
+      },
+      "audience": "both",
+      "audience_note": "مفتوح لأي حد",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "the-final-exploit-ctf-2026",
@@ -544,7 +610,11 @@
       "badge": {
         "text": "التصفيات 29–31 ديسمبر",
         "kind": "deadline"
-      }
+      },
+      "audience": "both",
+      "audience_note": "مفتوح لفرق، مفيش شرط مكتوب",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "jordansec-ctf-2027",
@@ -576,7 +646,11 @@
       "badge": {
         "text": "التسجيل لحد 15 يناير",
         "kind": "deadline"
-      }
+      },
+      "audience": "both",
+      "audience_note": "مفتوح لفرق، مفيش شرط مكتوب",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "cybertalents",
@@ -605,7 +679,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "مفتوح لأي حد",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "tryhackme-premium",
@@ -634,7 +712,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "مفتوح لأي حد، بفلوس",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "google-cybersecurity-certificate",
@@ -663,7 +745,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "مفتوح لأي حد",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "hackerone",
@@ -692,7 +778,11 @@
       "track": "",
       "added": "2026-12-23",
       "opened_on": null,
-      "badge": null
+      "badge": null,
+      "audience": "both",
+      "audience_note": "لازم 18 سنة أو أكتر",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "aws-skill-builder",
@@ -720,7 +810,11 @@
       "status": "open",
       "track": "",
       "added": "2026-12-23",
-      "opened_on": null
+      "opened_on": null,
+      "audience": "both",
+      "audience_note": "مفتوح لأي حد",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "ibm-skillsbuild",
@@ -748,7 +842,11 @@
       "status": "open",
       "track": "",
       "added": "2026-12-23",
-      "opened_on": null
+      "opened_on": null,
+      "audience": "both",
+      "audience_note": "مفتوح لأي حد",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "depi-round-6",
@@ -777,7 +875,11 @@
       "soon_note": "الدورة الجديدة لسه ماتفتحتش، والموعد مش معلن على الموقع",
       "track": "Infrastructure & Cyber Security",
       "added": "2026-12-23",
-      "opened_on": null
+      "opened_on": null,
+      "audience": "both",
+      "audience_note": "بتقبل طلبة وخريجين مصريين",
+      "workplace": null,
+      "workplace_note": null
     },
     {
       "id": "nti-hireready",
@@ -804,6 +906,182 @@
       "apply_url": "https://nti.sci.eg/dey/HireReady.html",
       "status": "open",
       "track": "Cybersecurity",
+      "added": "2026-12-23",
+      "opened_on": null,
+      "badge": null,
+      "audience": "graduate",
+      "audience_note": "للخريجين بس — متخرج خلال آخر 5 سنين، وشهادة تخرج ورقم قومي",
+      "workplace": null,
+      "workplace_note": null
+    },
+    {
+      "id": "vodafone-graduate-cyber-2027",
+      "section": "job",
+      "title": "Discover Graduate Program – Cyber Security 2027",
+      "provider": "Vodafone Egypt",
+      "price": null,
+      "price_note": null,
+      "region": "egypt",
+      "deadline": "2027-02-18",
+      "deadline_note": "آخر ميعاد للتقديم 18 فبراير 2027، والبرنامج بيبدأ بعده",
+      "duration": "12 شهر، دوام كامل",
+      "certificate": "مش مطلوب شهادة، بيطلب أساسيات شبكات وسكريبتنج",
+      "certificate_flag": false,
+      "level": "beginner",
+      "audience": "graduate",
+      "audience_note": "للخريجين بس — متخرج بين 2025 و2027",
+      "workplace": "onsite",
+      "workplace_note": "مصر — شغل مكتبي",
+      "suits": "برنامج تخرج 12 شهر جوه Vodafone مصر في مسار Cyber Security، بتنقل بين فرق الشركة وتشتغل على IAM وأمن الشبكات",
+      "fits": "لو متخرج أو هتتخرج بين 2025 و2027 ومعاك بكالوريوس حاسبات أو IT أو تخصص قريب، وفاهم شبكات وسكريبتنج (للخريجين بس)",
+      "gain": "عقد دوام كامل 12 شهر وتدريب على أمن الشبكات وIAM، والمكافأة مش معلنة على الإعلان",
+      "rating": 5,
+      "rating_note": "برنامج تخرج رسمي من شركة كبيرة، بمدة 12 شهر وروتيشن، وشروط القبول مكتوبة بوضوح",
+      "url": "https://jobs.vodafone.com/careers/job/563018698204553-discover-graduate-program-technology-cyber-security-2027-egypt?domain=vodafone.com",
+      "verified": "2026-12-23",
+      "source": "company",
+      "apply_url": "https://jobs.vodafone.com/careers/job/563018698204553-discover-graduate-program-technology-cyber-security-2027-egypt?domain=vodafone.com",
+      "status": "open",
+      "track": "Cyber Security",
+      "added": "2026-12-23",
+      "opened_on": null,
+      "badge": {
+        "text": "CLOSES 18 FEB",
+        "kind": "deadline"
+      }
+    },
+    {
+      "id": "pwc-etic-cloud-security-graduate",
+      "section": "job",
+      "title": "ETIC, Cyber Security – Cloud Security – Graduate Program",
+      "provider": "PwC ETIC",
+      "price": null,
+      "price_note": null,
+      "region": "egypt",
+      "deadline": null,
+      "deadline_note": "مفيش تاريخ قفل معلن على الإعلان",
+      "duration": "دوام كامل",
+      "certificate": "مفيش شهادة مطلوبة، والشغل على Azure وAWS وSentinel وDefender XDR",
+      "certificate_flag": false,
+      "level": "beginner",
+      "audience": "graduate",
+      "audience_note": "للخريجين بس — الإعلان مستوى Intern/Trainee",
+      "workplace": "onsite",
+      "workplace_note": "القاهرة — ETIC، شغل مكتبي",
+      "suits": "برنامج تخرج في فريق أمن السحابة والبنية التحتية في PwC ETIC بالقاهرة، بتقيّم إعدادات Azure وAWS وM365 وبتظبط سياسات الحماية",
+      "fits": "لو خريج وبتبدأ في أمن السحابة، والإعلان متسجل على مستوى Intern/Trainee (للخريجين بس)",
+      "gain": "دوام كامل مع تدريب عملي على Azure وAWS وMicrosoft Sentinel وPurview DLP، والمكافأة مش معلنة",
+      "rating": 4,
+      "rating_note": "برنامج تخرج من شركة كبيرة بمهام واضحة في أمن السحابة، بس مفيش تاريخ قفل ولا مكافأة معلنة",
+      "url": "https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/ETIC--Cyber-Security---Cloud-Security---Graduate-Program_768012WD",
+      "verified": "2026-12-23",
+      "source": "company",
+      "apply_url": "https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/ETIC--Cyber-Security---Cloud-Security---Graduate-Program_768012WD",
+      "status": "open",
+      "track": "Cloud Security",
+      "added": "2026-12-23",
+      "opened_on": null,
+      "badge": null
+    },
+    {
+      "id": "cyber-force-junior-cyber-defense-analyst",
+      "section": "job",
+      "title": "Junior Cyber Defense Operations Analyst",
+      "provider": "Cyber Force",
+      "price": null,
+      "price_note": null,
+      "region": "egypt",
+      "deadline": null,
+      "deadline_note": "مفيش تاريخ قفل معلن على صفحة الوظيفة",
+      "duration": "دوام كامل، شيفتات 24/7",
+      "certificate": "مطلوب شهادة واحدة على الأقل: Security+ أو CySA+ أو BTL1 أو CCOA",
+      "certificate_flag": false,
+      "level": "beginner",
+      "audience": "graduate",
+      "audience_note": "للخريجين — بكالوريوس و0–1 سنة خبرة",
+      "workplace": "onsite",
+      "workplace_note": "القاهرة — شغل مكتبي",
+      "suits": "محلل دفاع سيبراني مبتدئ في فريق Threat Detection & Response، بتراقب تنبيهات SIEM وEDR وتعمل triage وتصعيد",
+      "fits": "لو معاك بكالوريوس حاسبات أو أمن أو IT (أو خبرة عملية تعادلها) و0–1 سنة خبرة، وشهادة أمن واحدة على الأقل، وإنجليزي كويس — التدريبات واللابات والـCTF بتتحسب خبرة (للخريجين)",
+      "gain": "دوام كامل بشيفتات، شغل على Elastic SIEM وSentinel وDefender XDR، والمكافأة مش معلنة",
+      "rating": 4,
+      "rating_note": "وصف وظيفي مفصل وشروط مكتوبة بوضوح، ومناسب لأول شغلانة SOC، بس مفيش مكافأة معلنة",
+      "url": "https://www.cyber-force.org/careers/junior-cyber-defense-operations-analyst/",
+      "verified": "2026-12-23",
+      "source": "company",
+      "apply_url": "https://www.cyber-force.org/careers/junior-cyber-defense-operations-analyst/",
+      "status": "open",
+      "track": "SOC / Detection & Response",
+      "added": "2026-12-23",
+      "opened_on": null,
+      "badge": {
+        "text": "0–1 YRS",
+        "kind": "capacity"
+      }
+    },
+    {
+      "id": "fixed-solutions-soc-analyst-t1",
+      "section": "job",
+      "title": "SOC Analyst T1 – Wazuh",
+      "provider": "Fixed Solutions",
+      "price": null,
+      "price_note": null,
+      "region": "egypt",
+      "deadline": null,
+      "deadline_note": "الإعلان مفتوح على بوابة الشركة من يناير 2026، ومفيش تاريخ قفل",
+      "duration": "دوام كامل، شيفتات 24/7",
+      "certificate": "مطلوب شهادة في Incident Response أو Digital Forensics أو Threat Hunting أو Malware Analysis",
+      "certificate_flag": false,
+      "level": "beginner",
+      "audience": "graduate",
+      "audience_note": "للخريجين — بكالوريوس و0–1 سنة خبرة",
+      "workplace": "onsite",
+      "workplace_note": "القاهرة — شغل مكتبي",
+      "suits": "محلل SOC مستوى أول على Wazuh: مراقبة التنبيهات، تحليل أولي، وتذاكر وتصعيد للفريق الأعلى",
+      "fits": "لو معاك بكالوريوس IT أو حاسبات و0–1 سنة خبرة، وشهادة واحدة في Incident Response أو Forensics أو Threat Hunting أو Malware Analysis (للخريجين)",
+      "gain": "دوام كامل في SOC، والمكافأة مش معلنة على صفحة الشركة",
+      "rating": 3,
+      "rating_note": "شروط القبول واضحة والشهادة مطلوبة بالاسم، بس الإعلان قديم (من يناير 2026) ومفيش مكافأة معلنة",
+      "url": "https://fixedmea.zohorecruit.com/jobs/Careers/432139000008887013/SOC-Analyst-T1",
+      "verified": "2026-12-23",
+      "source": "company",
+      "apply_url": "https://fixedmea.zohorecruit.com/jobs/Careers/432139000008887013/SOC-Analyst-T1",
+      "status": "open",
+      "track": "SOC / Wazuh",
+      "added": "2026-12-23",
+      "opened_on": null,
+      "badge": null
+    },
+    {
+      "id": "iti-professional-training-9-months",
+      "section": "courses",
+      "title": "Professional Training Program (9 Months)",
+      "provider": "ITI – معهد تكنولوجيا المعلومات",
+      "price": "free",
+      "price_note": "منحة كاملة من وزارة الاتصالات",
+      "region": "egypt",
+      "deadline": null,
+      "deadline_note": "البرنامج بيبدأ كل أكتوبر؛ تقديم الدفعة 47 قفل في يوليو 2026 وموعد الدفعة الجاية مش معلن",
+      "duration": "9 شهور، دوام كامل",
+      "certificate": "شهادة إتمام من ITI",
+      "certificate_flag": true,
+      "level": "intermediate",
+      "audience": "graduate",
+      "audience_note": "للخريجين بس — متخرج خلال آخر 5 سنين، ومصري",
+      "workplace": null,
+      "workplace_note": null,
+      "suits": "منحة ITI 9 شهور في أكتر من 32 مسار، منها أمن سيبراني، بدراسة كاملة ومشاريع ودوام يومي",
+      "fits": "لو مصري ومعاك بكالوريوس من آخر 5 سنين وجاهز لدوام كامل 9 شهور (للخريجين بس، ومطلوب موقف التجنيد واضح)",
+      "gain": "منحة كاملة، شهادة ITI، وأكتر من 90% من دفعاته بتتوظف",
+      "rating": 5,
+      "rating_note": "منحة حكومية كاملة بنسبة توظيف معلنة فوق 90%، بس التقديم سنوي في الصيف وموعده مش معلن دلوقتي",
+      "url": "https://iti.gov.eg/categories/90eb9189-6cd2-4ed1-6890-08dbe5cce072",
+      "verified": "2026-12-23",
+      "source": "program",
+      "apply_url": "https://iti.gov.eg/categories/90eb9189-6cd2-4ed1-6890-08dbe5cce072",
+      "status": "soon",
+      "soon_note": "الدفعة 47 بدأت أكتوبر 2026، والبرنامج بيفتح تقديم جديد كل سنة قبل أكتوبر — موعد الدفعة الجاية مش معلن",
+      "track": "Cyber Security",
       "added": "2026-12-23",
       "opened_on": null,
       "badge": null
