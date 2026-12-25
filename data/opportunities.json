@@ -1145,7 +1145,41 @@
       "added": "2026-12-25",
       "opened_on": null,
       "badge": null
+    },
+    {
+      "id": "cw9-internship-2027",
+      "section": "internships",
+      "title": "CW9 Internship 2027",
+      "provider": "CodeW9mm",
+      "price": "free",
+      "price_note": "مفيش رسوم تقديم، وبيقولوا على تاسكات مدفوعة أسبوعيًا",
+      "region": "online",
+      "deadline": "2026-12-31",
+      "deadline_note": "الفورم فتح 25 ديسمبر ويقفل الخميس 31 ديسمبر، والنتايج 15-20 يناير 2027",
+      "duration": "3-4 شهور أونلاين، مع تجمعات أوفلاين في القاهرة والإسماعيلية",
+      "certificate": "مفيش",
+      "certificate_flag": false,
+      "level": "beginner",
+      "audience": "both",
+      "audience_note": "مفيش شرط مكتوب، مش لازم CV ولا خبرة، وأي تخصص يقدر يقدم",
+      "workplace": null,
+      "workplace_note": null,
+      "suits": "إنترنشيب أونلاين من CodeW9mm في 14 تراك، منها Cybersecurity، بتاسكات أسبوعية مدفوعة",
+      "fits": "لو عايز تبدأ من غير CV ومن غير خبرة، وجاهز تقدم على التراك اللي قريب منك",
+      "gain": "تاسكات مدفوعة كل أسبوع وجايزة مشاريع 100 ألف جنيه، ومفيش عقد مكتوب",
+      "rating": 2,
+      "rating_note": "شركة صغيرة جديدة (شخص واحد، حوالي شهرين) بتوعد بمهام مدفوعة وجايزة 100 ألف، بس مفيش عقد مكتوب والدفع مش مضمون",
+      "url": "https://codew9mm.com/pages/road-to-internship",
+      "verified": "2026-12-25",
+      "source": "company",
+      "apply_url": "https://codew9mm.com/pages/road-to-internship",
+      "status": "open",
+      "track": "Cybersecurity",
+      "added": "2026-12-25",
+      "opened_on": null,
+      "badge": null
     }
+
 
 
   ]
