@@ -75,8 +75,8 @@
   },
   "site": {
     "title": "CyberFeed",
-    "updated_at": "2026-12-24",
-    "updated_label": "24 ديسمبر 2026",
+    "updated_at": "2026-12-25",
+    "updated_label": "25 ديسمبر 2026",
     "note": "كل فرصة في الصفحة دي اتفتحت من صفحة الجهة نفسها يوم التحديث. مفيش تجميعات ومفيش حاجة منقولة من مواقع تانية."
   },
   "sections": [
@@ -508,37 +508,6 @@
       "workplace": null,
       "workplace_note": null
     },
-    {
-      "id": "tryhackme-advent-of-cyber-2026",
-      "section": "ctf",
-      "title": "Advent of Cyber 2026",
-      "provider": "TryHackMe",
-      "price": "free",
-      "price_note": "تحدي جديد كل يوم",
-      "region": "online",
-      "deadline": "2026-12-24",
-      "deadline_note": "آخر يوم 24 ديسمبر",
-      "duration": "من 1 لـ24 ديسمبر",
-      "certificate": "إتمام",
-      "certificate_flag": true,
-      "level": "beginner",
-      "suits": "تحدي يومي 24 يوم من TryHackMe، لاب كل يوم بشرح خطوة بخطوة",
-      "fits": "لو لسه بتبدأ ومحتاج تمرين يومي مش كورس طويل",
-      "gain": "شهادة إتمام لو خلصت الأيام",
-      "rating": 5,
-      "rating_note": "أكبر حدث تدريب سنوي في المجال، ومحتواه عملي كل يوم",
-      "url": "https://tryhackme.com/adventofcyber26",
-      "verified": "2026-12-23",
-      "source": "company",
-      "apply_url": "https://tryhackme.com/adventofcyber26",
-      "status": "open",
-      "track": "",
-      "added": "2026-12-23",
-      "opened_on": null,
-      "badge": {
-        "text": "بيقفل بكرة",
-        "kind": "deadline"
-      },
       "audience": "both",
       "audience_note": "مفتوح لأي حد",
       "workplace": null,
@@ -1148,7 +1117,41 @@
       "added": "2026-12-24",
       "opened_on": null,
       "badge": null
+    },
+    {
+      "id": "pothloe-ctf-2026",
+      "section": "ctf",
+      "title": "pothloe CTF 2026",
+      "provider": "pothloe ctf",
+      "price": "unknown",
+      "price_note": "الرسوم مش معلنة على صفحة المنظم",
+      "region": "global",
+      "deadline": "2026-12-29",
+      "deadline_note": "من 27 ديسمبر 20:00 UTC لحد 29 ديسمبر 20:00 UTC",
+      "duration": "48 ساعة أونلاين، وأي حجم فريق",
+      "certificate": "مفيش",
+      "certificate_flag": false,
+      "level": "intermediate",
+      "audience": "both",
+      "audience_note": "مفتوح لأي حد، أي حجم فريق، وممنوع استخدام AI",
+      "workplace": null,
+      "workplace_note": null,
+      "suits": "CTF أونلاين 48 ساعة من فريق pothloe، تحديات jeopardy من المشاركين نفسهم",
+      "fits": "لو عندك فريق بأي حجم وعايز CTF طويل أونلاين",
+      "gain": "مفيش شهادة، والجوائز للأوائل الحاضرين في 40c3 بس",
+      "rating": 3,
+      "rating_note": "CTF مجتمعي أونلاين مفتوح للكل، بس جوايزه للحاضرين في المؤتمر مش للأونلاين",
+      "url": "https://pothloe.cc/",
+      "verified": "2026-12-25",
+      "source": "other",
+      "apply_url": "https://pothloe.cc/",
+      "status": "open",
+      "track": "",
+      "added": "2026-12-25",
+      "opened_on": null,
+      "badge": null
     }
+
 
   ]
 }
