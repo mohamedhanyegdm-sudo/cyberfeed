@@ -604,6 +604,14 @@
     panel.setAttribute("aria-hidden", "true");
     var panelInner = node("div", "card__details-inner");
 
+    if (item.details) {
+      item.details.forEach(function (row) {
+        var dl = node("p", "card__line");
+        dl.appendChild(node("span", "card__line-label", row.k));
+        dl.appendChild(node("span", "card__line-text", row.v));
+        panelInner.appendChild(dl);
+      });
+    }
     if (item.gain) {
       var gainLine = node("p", "card__line");
       gainLine.appendChild(node("span", "card__line-label", "بتاخد إيه"));
