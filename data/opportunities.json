@@ -75,8 +75,8 @@
  },
  "site": {
  "title": "CyberFeed",
- "updated_at": "2026-12-30",
- "updated_label": "30 ديسمبر 2026",
+ "updated_at": "2026-12-31",
+ "updated_label": "31 ديسمبر 2026",
  "note": "كل فرصة في الصفحة دي اتفتحت من صفحة الجهة نفسها يوم التحديث. مفيش تجميعات ومفيش حاجة منقولة من مواقع تانية."
  },
  "sections": [
@@ -1128,7 +1128,7 @@
  "kind": "capacity"
  }
  },
-   {
+ {
  "id": "cw9-internship-2027",
  "section": "internships",
  "title": "CW9 Internship 2027",
