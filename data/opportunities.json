@@ -75,8 +75,8 @@
  },
  "site": {
  "title": "CyberFeed",
- "updated_at": "2027-01-01",
- "updated_label": "1 يناير 2027",
+ "updated_at": "2027-01-02",
+ "updated_label": "2 يناير 2027",
  "note": "كل فرصة في الصفحة دي اتفتحت من صفحة الجهة نفسها يوم التحديث. مفيش تجميعات ومفيش حاجة منقولة من مواقع تانية."
  },
  "sections": [
@@ -271,7 +271,7 @@
  "workplace": null,
  "workplace_note": null
  },
-  {
+ {
  "id": "cylab-security-academy",
  "section": "courses",
  "title": "CyLab Security Academy (formerly picoCTF)",
@@ -508,7 +508,7 @@
  "workplace": null,
  "workplace_note": null
  },
-   {
+ {
  "id": "new-year-ctf-2027",
  "section": "ctf",
  "title": "New Year CTF 2027",
@@ -885,6 +885,42 @@
  "badge": null
  },
  {
+ "id": "pwc-etic-cyber-resilience-associate",
+ "section": "job",
+ "title": "ETIC, Cybersecurity Business Continuity & Resilience - Associate",
+ "provider": "PwC Egypt Technology and Innovation Centre (ETIC)",
+ "price": null,
+ "price_note": null,
+ "region": "egypt",
+ "deadline": "2027-12-10",
+ "deadline_note": "آخر ميعاد للتقديم 10 ديسمبر 2027 زي ما مكتوب على الإعلان",
+ "duration": "دوام كامل",
+ "certificate": "مفيش شهادة مطلوبة في الإعلان",
+ "certificate_flag": false,
+ "level": "beginner",
+ "audience": "both",
+ "audience_note": "خبرة 0–4 سنة، ومفتوح للخريجين وللـAssociate، ومفيش مؤهل معين مطلوب",
+ "workplace": "onsite",
+ "workplace_note": "القاهرة — مكتب PwC ETIC",
+ "suits": "وظيفة Associate في فريق Cyber Resilience في PwC ETIC: تقييم جاهزية العملاء للانقطاع وخطط استمرارية الأعمال وإدارة الأزمات",
+ "fits": "لو معاك 0–4 سنة خبرة أو لسه متخرج وبتحب تحلل العمليات وتشتغل مع أصحاب مصلحة مختلفين — الخبرة في المرونة أو الأمن مفيدة بس مش مطلوبة",
+ "gain": "شغل استشاري في PwC على استمرارية الأعمال والتعافي من الكوارث، والمرتب مش معلن",
+ "rating": 4,
+ "rating_note": "وظيفة استشارية بتقبل 0–4 سنة خبرة والخريجين، والإعلان منشور على LinkedIn بتاريخ 1 يناير",
+ "url": "https://www.linkedin.com/jobs/view/4498754926/",
+ "verified": "2027-01-02",
+ "source": "linkedin",
+ "apply_url": "https://www.linkedin.com/jobs/view/4498754926/",
+ "status": "open",
+ "track": "",
+ "added": "2027-01-02",
+ "opened_on": null,
+ "badge": {
+ "text": "0–4 YRS",
+ "kind": "capacity"
+ }
+ },
+ {
  "id": "cyber-force-junior-cyber-defense-analyst",
  "section": "job",
  "title": "Junior Cyber Defense Operations Analyst",
@@ -1092,7 +1128,7 @@
  "kind": "capacity"
  }
  },
-  {
+ {
  "id": "pentesterlab-recon-free",
  "section": "courses",
  "title": "Recon Exercises (Free Tier)",
